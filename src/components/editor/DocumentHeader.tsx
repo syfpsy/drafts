@@ -1,7 +1,8 @@
 "use client";
 
 import { Button } from "@heroui/react";
-import Link from "next/link";
+import { Navbar } from "@heroui-pro/react/navbar";
+import { useRouter } from "next/navigation";
 
 import { IconView } from "@/components/shared/icon-map";
 import { useWorkspaceStore } from "@/lib/state/workspace-store";
@@ -13,29 +14,38 @@ type DocumentHeaderProps = {
 };
 
 export function DocumentHeader({ document, space }: DocumentHeaderProps) {
+  const router = useRouter();
   const updateDocument = useWorkspaceStore((state) => state.updateDocument);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-separator/60 bg-background/82 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-4 px-4 lg:px-8">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 text-sm text-muted">
-            <Link href="/app" className="no-underline hover:text-foreground">
-              Pages
-            </Link>
-            <IconView name="ChevronRight" className="size-3.5" />
-            {space ? (
-              <Link
-                href={`/app/space/${space.id}`}
-                className="truncate no-underline hover:text-foreground"
-              >
-                {space.name}
-              </Link>
-            ) : null}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
+    <Navbar
+      position="sticky"
+      maxWidth="full"
+      size="sm"
+      navigate={(href) => router.push(href)}
+      className="z-20 border-b border-separator/60"
+    >
+      <Navbar.Header>
+        <Navbar.Content className="flex min-w-0 flex-1 items-center gap-1">
+          <Navbar.Item href="/app" className="text-muted">
+            Pages
+          </Navbar.Item>
+          <IconView
+            name="ChevronRight"
+            className="size-3.5 shrink-0 text-muted"
+            aria-hidden
+          />
+          {space ? (
+            <Navbar.Item
+              href={`/app/space/${space.id}`}
+              className="min-w-0 truncate text-muted"
+            >
+              {space.name}
+            </Navbar.Item>
+          ) : null}
+        </Navbar.Content>
+        <Navbar.Spacer />
+        <Navbar.Content className="flex shrink-0 items-center gap-2">
           <Button
             variant="ghost"
             size="sm"
@@ -55,8 +65,8 @@ export function DocumentHeader({ document, space }: DocumentHeaderProps) {
             <IconView name="Share2" className="size-4" />
             Share
           </Button>
-        </div>
-      </div>
-    </header>
+        </Navbar.Content>
+      </Navbar.Header>
+    </Navbar>
   );
 }

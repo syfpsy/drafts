@@ -1,5 +1,7 @@
 "use client";
 
+import { Avatar, Chip } from "@heroui/react";
+import { Widget } from "@heroui-pro/react/widget";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { DocumentHeader } from "@/components/editor/DocumentHeader";
@@ -60,12 +62,18 @@ export function DocumentEditor({ document, space }: DocumentEditorProps) {
 
       <article className="mx-auto max-w-[820px] px-5 py-8 lg:px-10">
         <div className="mb-7 flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-[calc(var(--radius)*2)] bg-default text-foreground">
-            <IconView name={doc.icon} className="size-5" />
-          </span>
+          <Avatar size="md" className="bg-default text-foreground">
+            <Avatar.Fallback>
+              <IconView name={doc.icon} className="size-5" />
+            </Avatar.Fallback>
+          </Avatar>
           <div className="min-w-0">
-            <p className="text-sm text-muted">{space?.name ?? "Folder"}</p>
-            <p className="truncate text-xs text-muted">Rich text page</p>
+            <p className="text-sm font-medium text-foreground">
+              {space?.name ?? "Folder"}
+            </p>
+            <Chip size="sm" variant="soft" color="default" className="mt-1">
+              <Chip.Label>Rich text page</Chip.Label>
+            </Chip>
           </div>
         </div>
 
@@ -76,13 +84,15 @@ export function DocumentEditor({ document, space }: DocumentEditorProps) {
           className="w-full bg-transparent text-3xl font-semibold tracking-normal text-foreground outline-none md:text-4xl"
         />
 
-        <div className="mt-8 rounded-[calc(var(--radius)*2)] border border-border bg-surface px-5 py-7 shadow-surface md:px-9 md:py-9">
-          <EditorCanvas
-            documentId={doc.id}
-            content={doc.contentJson}
-            onDebouncedSave={handleDebouncedSave}
-          />
-        </div>
+        <Widget className="mt-8 shadow-surface">
+          <Widget.Content className="px-5 py-7 md:px-9 md:py-9">
+            <EditorCanvas
+              documentId={doc.id}
+              content={doc.contentJson}
+              onDebouncedSave={handleDebouncedSave}
+            />
+          </Widget.Content>
+        </Widget>
       </article>
     </div>
   );

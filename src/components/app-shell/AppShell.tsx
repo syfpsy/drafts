@@ -49,7 +49,7 @@ export function AppShell({ children }: AppShellProps) {
         navigate={(href) => router.push(href)}
         sidebar={<Sidebar pathname={pathname} />}
         sidebarCollapsible="offcanvas"
-        sidebarVariant="sidebar"
+        sidebarVariant="inset"
         toggleShortcut={false}
         navbar={
           <div className="flex h-14 items-center justify-between border-b border-separator bg-background/90 px-4 backdrop-blur lg:hidden">
