@@ -28,6 +28,16 @@ npm run dev
 
 Open `http://localhost:3000/app`.
 
+## Deploy (Vercel)
+
+Source: [github.com/syfpsy/drafts](https://github.com/syfpsy/drafts). The Vercel
+project **drafts** is connected to that repository for automatic deployments.
+
+Add **`HEROUI_AUTH_TOKEN`** in the Vercel project’s Environment Variables
+(Preview and Production), using the token from your HeroUI Pro license / CI
+setup. Without it, `npm install` fails on the `@heroui-pro/react` postinstall
+step.
+
 ## Key Routes
 
 - `/app` all pages and folders
