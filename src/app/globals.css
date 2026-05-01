@@ -1,26 +1,201 @@
 @import "tailwindcss";
+@import "@heroui/styles";
+@import "@heroui-pro/react/css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+.light,
+.default,
+[data-theme="light"],
+[data-theme="default"] {
+  --background: oklch(97.02% 0 0);
+  --foreground: oklch(14% 0 0);
+  --muted: oklch(55.17% 0 0);
+  --scrollbar: oklch(87.1% 0 0);
+  --surface: oklch(100% 0 0);
+  --surface-foreground: oklch(14% 0 0);
+  --surface-secondary: oklch(95.24% 0 0);
+  --surface-secondary-foreground: oklch(14% 0 0);
+  --surface-tertiary: oklch(93.73% 0 0);
+  --surface-tertiary-foreground: oklch(14% 0 0);
+  --overlay: oklch(100% 0 0);
+  --overlay-foreground: oklch(14% 0 0);
+  --default: oklch(94% 0 0);
+  --default-foreground: oklch(14% 0 0);
+  --accent: oklch(0% 0 0);
+  --accent-foreground: oklch(100% 0 0);
+  --success: oklch(73.29% 0.1934 120.38);
+  --success-foreground: oklch(14% 0 0);
+  --warning: oklch(78.19% 0.1584 41.86);
+  --warning-foreground: oklch(14% 0 0);
+  --danger: oklch(65.32% 0.2328 355.27);
+  --danger-foreground: oklch(100% 0 0);
+  --field-background: oklch(100% 0 0);
+  --field-foreground: oklch(14% 0 0);
+  --field-placeholder: oklch(55.17% 0 0);
+  --field-border: oklch(90% 0 0);
+  --border: oklch(90% 0 0);
+  --separator: oklch(92% 0 0);
+  --focus: oklch(14% 0 0);
+  --surface-shadow: 0 1px 2px oklch(0% 0 0 / 4%);
+  --overlay-shadow: 0 14px 36px oklch(0% 0 0 / 12%);
+  --radius: 0.125rem;
+  --field-radius: 0.125rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-tertiary: var(--surface-tertiary);
+  --color-overlay: var(--overlay);
+  --color-border: var(--border);
+  --color-separator: var(--separator);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: oklch(12% 0 0);
+  --foreground: oklch(96% 0 0);
+  --muted: oklch(70.5% 0 0);
+  --scrollbar: oklch(70.5% 0 0);
+  --surface: oklch(21.03% 0 0);
+  --surface-foreground: oklch(96% 0 0);
+  --surface-secondary: oklch(25.7% 0 0);
+  --surface-secondary-foreground: oklch(96% 0 0);
+  --surface-tertiary: oklch(27.21% 0 0);
+  --surface-tertiary-foreground: oklch(96% 0 0);
+  --overlay: oklch(21.03% 0 0);
+  --overlay-foreground: oklch(96% 0 0);
+  --default: oklch(27.4% 0 0);
+  --default-foreground: oklch(96% 0 0);
+  --accent: oklch(0% 0 0);
+  --accent-foreground: oklch(100% 0 0);
+  --success: oklch(73.29% 0.1934 120.38);
+  --success-foreground: oklch(14% 0 0);
+  --warning: oklch(78.19% 0.1584 41.86);
+  --warning-foreground: oklch(14% 0 0);
+  --danger: oklch(65.32% 0.2328 355.27);
+  --danger-foreground: oklch(100% 0 0);
+  --field-background: oklch(21.03% 0 0);
+  --field-foreground: oklch(96% 0 0);
+  --field-placeholder: oklch(70.5% 0 0);
+  --field-border: oklch(28% 0 0);
+  --segment: oklch(39.64% 0 0);
+  --border: oklch(28% 0 0);
+  --separator: oklch(25% 0 0);
+  --focus: oklch(96% 0 0);
+  --surface-shadow: 0 1px 2px oklch(0% 0 0 / 24%);
+  --overlay-shadow: 0 18px 42px oklch(0% 0 0 / 42%);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+a,
+input,
+textarea {
+  letter-spacing: 0;
+}
+
+.nxyz-editor-content {
+  min-height: 440px;
+  outline: none;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.nxyz-editor-content p {
+  margin-top: 1rem;
+}
+
+.nxyz-editor-content h1,
+.nxyz-editor-content h2,
+.nxyz-editor-content h3 {
+  color: var(--foreground);
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.16;
+}
+
+.nxyz-editor-content h1 {
+  margin-top: 2.25rem;
+  font-size: 2.25rem;
+}
+
+.nxyz-editor-content h2 {
+  margin-top: 2rem;
+  font-size: 1.65rem;
+}
+
+.nxyz-editor-content h3 {
+  margin-top: 1.8rem;
+  font-size: 1.3rem;
+}
+
+.nxyz-editor-content ul,
+.nxyz-editor-content ol {
+  margin-top: 1rem;
+  padding-left: 1.5rem;
+}
+
+.nxyz-editor-content li {
+  margin-top: 0.4rem;
+}
+
+.nxyz-editor-content blockquote {
+  margin-top: 1.5rem;
+  border-radius: calc(var(--radius) * 2);
+  background: var(--surface-secondary);
+  padding: 1rem 1.25rem;
+}
+
+.nxyz-editor-content pre {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.9rem;
+}
+
+.nxyz-editor-content hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--separator);
+}
+
+.nxyz-editor-content ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.nxyz-editor-content ul[data-type="taskList"] li {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.nxyz-editor-content ul[data-type="taskList"] label {
+  margin-top: 0.28rem;
+}
+
+.nxyz-editor-content .is-empty::before {
+  color: var(--muted);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.rich-text > :first-child {
+  margin-top: 0;
 }
